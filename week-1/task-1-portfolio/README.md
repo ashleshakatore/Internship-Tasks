@@ -2,7 +2,7 @@ Portfolio Website:
 
 My personal portfolio, built as Task 1. It is a small multi-page site made with  HTML and CSS.
 
-Live site: https://ashleshakatore.github.io/REPO-NAME/task-1-portfolio/
+Live site:[ https://ashleshakatore.github.io/REPO-NAME/task-1-portfolio/](https://ashleshakatore.github.io/Internship-Tasks/week-1/task-1-portfolio/)
 
 Why I built it:
 The task was to build a portfolio that presents a web developer clearly, with a good structure and a clean look. I wanted to show that I can build a responsive, readable site using only the basics, so I kept the tools simple and spent the time on layout, spacing and consistency.
