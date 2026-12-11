@@ -1,7 +1,7 @@
 Leaf & Root Nursery: Landing Page
 A responsive landing page for a small plant nursery and garden care business, built as Task 2. It uses plain HTML and CSS.
 
-Live site: https://ashleshakatore.github.io/REPO-NAME/task-2-landing-page/
+Live site: https://ashleshakatore.github.io/Internship-Tasks/week-1/task-2-landing-page/
 
 Leaf & Root Nursery is a made-up business. The address, phone number and figures on the page are placeholders.
 
@@ -70,11 +70,9 @@ assets/images: the hero image
 screenshots: the screenshots shown in this README
 
 
-Running it locally
-1.Clone the repository:
-git clone https://github.com/ashleshakatore/REPO-NAME.git
-2.Open the task-2-landing-page folder.
-3.Open index.html in a browser, or right-click it in VS Code and choose "Open with Live Server".
+How to Run:
+1.Download or clone this repository.
+2.Open index.html in any browser.
 
 There is nothing to install.
 

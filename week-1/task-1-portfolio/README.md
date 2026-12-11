@@ -2,7 +2,7 @@ Portfolio Website:
 
 My personal portfolio, built as Task 1. It is a small multi-page site made with  HTML and CSS.
 
-Live site: https://ashleshakatore.github.io/REPO-NAME/task-1-portfolio/
+Live site: https://ashleshakatore.github.io/Internship-Tasks/week-1/task-1-portfolio/
 
 Why I built it:
 The task was to build a portfolio that presents a web developer clearly, with a good structure and a clean look. I wanted to show that I can build a responsive, readable site using only the basics, so I kept the tools simple and spent the time on layout, spacing and consistency.
@@ -41,11 +41,9 @@ task-3-css-challenge/
   screenshots/    - screenshots used in this README
   README.md       - project details
 
-Running it locally
-Clone the repository:
-git clone https://github.com/ashleshakatore/REPO-NAME.git
-Open the task-1-portfolio folder.
-Open index.html in your browser. If you use VS Code, right-click it and choose "Open with Live Server".
+How to Run:
+1.Download or clone this repository.
+2.Open index.html in any browser.
 
 There is nothing to install and no build step.
 

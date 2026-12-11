@@ -2,7 +2,7 @@ Task 3: CSS Challenge
 
 A set of three small CSS exercises: a Flexbox card row, a Grid gallery and a simple animation component. Built with plain HTML and CSS only, no frameworks or libraries.
 
-Live demo: https://your-username.github.io/your-repo-name/
+Live demo: https://ashleshakatore.github.io/Internship-Tasks/week-1/task-3-css-challenge/
 
 What's Inside
 1. Flexbox Layout
