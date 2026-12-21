@@ -59,6 +59,7 @@ source env/bin/activate     # macOS/Linux
 3.Install the dependencies:
 bash commands:
 pip install -r requirements.txt
+cd employee_management
 
 4.Create the MySQL database:
 sql command:
