@@ -1,0 +1,259 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmployEase | Employee Management System</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-users"></i>
+            <h2>Employ<span>Ease</span></h2>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav>
+            <a href="#" class="active">
+                <i class="fa-solid fa-chart-pie"></i>
+                Dashboard
+            </a>
+            <a href="#employees">
+                <i class="fa-solid fa-users"></i>
+                Employees
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#employees">
+                <i class="fa-solid fa-gear"></i>
+                Manage Employees
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's your employee overview.</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">A</div>
+                <span>Admin</span>
+            </div>
+        </header>
+
+        <!-- Statistics -->
+        <section class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div>
+                    <p>Total Employees</p>
+                    <h2 id="totalEmployees">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+                <div>
+                    <p>Departments</p>
+                    <h2 id="totalDepartments">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div>
+                    <p>System Status</p>
+                    <h2 class="status-active">Active</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- Employee Directory -->
+        <section class="employee-section" id="employees">
+
+            <div class="section-header">
+                <div>
+                    <h2>Employee Directory</h2>
+                    <p>Manage your organization's employees.</p>
+                </div>
+
+                <button id="addEmployeeBtn" class="add-btn" type="button">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Employee
+                </button>
+            </div>
+
+            <!-- Search, Filter and Sort -->
+            <div class="table-controls">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search by name, role, department or ID..."
+                    >
+                </div>
+
+                <select id="departmentFilter" aria-label="Filter by department">
+                    <option value="">All Departments</option>
+                </select>
+
+                <select id="sortEmployees" aria-label="Sort employees">
+                    <option value="">Sort By</option>
+                    <option value="name-asc">Name (A-Z)</option>
+                    <option value="name-desc">Name (Z-A)</option>
+                    <option value="salary-asc">Salary (Low to High)</option>
+                    <option value="salary-desc">Salary (High to Low)</option>
+                    <option value="date-new">Joining Date (Newest)</option>
+                    <option value="date-old">Joining Date (Oldest)</option>
+                </select>
+            </div>
+
+            <p id="tableMessage" class="table-message" aria-live="polite"></p>
+
+            <!-- Employee Table -->
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Employee Name</th>
+                            <th>Department</th>
+                            <th>Role</th>
+                            <th>Salary</th>
+                            <th>Join Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="employeeTableBody">
+                        <!-- Employee records are loaded using JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Add / Edit Employee Modal -->
+<div id="employeeModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Add New Employee</h2>
+                <p>Enter the employee details below.</p>
+            </div>
+
+            <button type="button" class="close-btn" id="closeModal"
+                    aria-label="Close modal">
+                &times;
+            </button>
+        </div>
+
+        <form id="employeeForm">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="name">Employee Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    maxlength="100"
+                    required
+                    placeholder="Enter employee name"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="department">Department</label>
+                <input
+                    type="text"
+                    id="department"
+                    name="department"
+                    maxlength="100"
+                    required
+                    placeholder="Enter department"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="role">Role</label>
+                <input
+                    type="text"
+                    id="role"
+                    name="role"
+                    maxlength="100"
+                    required
+                    placeholder="Enter employee role"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="salary">Salary (₹)</label>
+                <input
+                    type="number"
+                    id="salary"
+                    name="salary"
+                    min="0"
+                    step="0.01"
+                    required
+                    placeholder="Enter salary"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="join_date">Joining Date</label>
+                <input
+                    type="date"
+                    id="join_date"
+                    name="join_date"
+                    required
+                >
+            </div>
+
+            <p id="formError" class="form-error" role="alert"></p>
+
+            <div class="form-actions">
+                <button type="button" class="cancel-btn" id="cancelModal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="save-btn" id="saveEmployeeBtn">
+                    Save Employee
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
