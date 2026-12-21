@@ -22,8 +22,8 @@ Project Structure:
 task-2-employee-management-system/
 ├── <employee_management>/        # Django settings and URLs
 ├── employee_app/             # App: model, serializer, views, templates, static files
-├── database/schema.sql    # Database schema
-├── postman/               # Postman collection
+├── database/databaseschema.sql    # Database schema
+├── postman/EmployEase - Employee Management System API.postman_collection.json               # Postman collection
 ├── screenshots/           # Screenshots of all CRUD operations
 ├── requirements.txt
 └── README.md
