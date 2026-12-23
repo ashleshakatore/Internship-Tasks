@@ -1,0 +1,13 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Authentication System{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'accounts/style.css' %}">
+  <script src="{% static 'accounts/auth.js' %}" defer></script>
+</head>
+<body data-page="{% block page %}{% endblock %}">
+  <main class="card">{% block content %}{% endblock %}</main>
+</body>
+</html>

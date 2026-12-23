@@ -1,0 +1,16 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Register{% endblock %}
+{% block page %}register{% endblock %}
+{% block content %}
+  <h1>Create account</h1>
+  <p class="muted">Register to access your dashboard.</p>
+  <form id="register-form" novalidate>
+    <label>Username <input name="username" autocomplete="username" required minlength="3" maxlength="30"></label>
+    <label>Email <input name="email" type="email" autocomplete="email" required></label>
+    <label>Password <input name="password" type="password" autocomplete="new-password" required minlength="8"></label>
+    <label>Confirm password <input name="confirm_password" type="password" autocomplete="new-password" required></label>
+    <p class="message error" id="message" role="alert"></p>
+    <button class="btn" id="submit-btn">Register</button>
+  </form>
+  <p class="muted">Already have an account? <a href="/login/">Log in</a></p>
+{% endblock %}

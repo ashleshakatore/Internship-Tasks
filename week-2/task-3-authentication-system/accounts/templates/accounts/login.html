@@ -1,0 +1,14 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Login{% endblock %}
+{% block page %}login{% endblock %}
+{% block content %}
+  <h1>Welcome back</h1>
+  <p class="muted">Log in to your account.</p>
+  <form id="login-form" novalidate>
+    <label>Email <input name="email" type="email" autocomplete="email" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <p class="message" id="message" role="alert"></p>
+    <button class="btn" id="submit-btn">Log in</button>
+  </form>
+  <p class="muted">New here? <a href="/register/">Create an account</a></p>
+{% endblock %}

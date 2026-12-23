@@ -1,0 +1,14 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block page %}dashboard{% endblock %}
+{% block content %}
+  <h1>Dashboard</h1>
+  <p class="muted">This page is protected. Only logged-in users can see this data.</p>
+  <dl id="profile" hidden>
+    <dt>Username</dt><dd id="p-username"></dd>
+    <dt>Email</dt><dd id="p-email"></dd>
+    <dt>Member since</dt><dd id="p-joined"></dd>
+  </dl>
+  <p class="message error" id="message" role="alert">Loading your profile…</p>
+  <button class="btn" id="logout-btn">Log out</button>
+{% endblock %}
